@@ -1,21 +1,18 @@
+import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
-  GraduationCap, 
-  Users, 
-  FileCheck, 
-  Plane, 
-  MapPin, 
-  Heart,
   ArrowRight,
   CheckCircle 
 } from 'lucide-react';
 
 export default function ServicesPage() {
+// ... existing services array ...
+// (Note: I will replace the imports and the rendering logic below)
   const services = [
     {
-      icon: <GraduationCap className="h-12 w-12 text-blue-600" />,
+      image: "https://images.pexels.com/photos/1438072/pexels-photo-1438072.jpeg",
       title: "Study Abroad",
       description: "Comprehensive guidance for admissions, scholarships, and student visas in top-ranked institutions worldwide.",
       features: [
@@ -31,7 +28,7 @@ export default function ServicesPage() {
       borderColor: "border-blue-200"
     },
     {
-      icon: <Users className="h-12 w-12 text-green-600" />,
+      image: "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg",
       title: "Manpower Solutions",
       description: "Recruitment and placement of skilled, semi-skilled, and professional workers in international markets.",
       features: [
@@ -47,7 +44,7 @@ export default function ServicesPage() {
       borderColor: "border-green-200"
     },
     {
-      icon: <FileCheck className="h-12 w-12 text-purple-600" />,
+      image: "https://images.pexels.com/photos/1008155/pexels-photo-1008155.jpeg",
       title: "Visa Processing",
       description: "Fast, accurate, and hassle-free visa services for work, study, and travel purposes.",
       features: [
@@ -63,7 +60,7 @@ export default function ServicesPage() {
       borderColor: "border-purple-200"
     },
     {
-      icon: <Plane className="h-12 w-12 text-orange-600" />,
+      image: "https://images.pexels.com/photos/2026324/pexels-photo-2026324.jpeg",
       title: "Air Ticketing",
       description: "Competitive domestic and international air ticketing with flexible travel options.",
       features: [
@@ -79,7 +76,7 @@ export default function ServicesPage() {
       borderColor: "border-orange-200"
     },
     {
-      icon: <MapPin className="h-12 w-12 text-red-600" />,
+      image: "https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg",
       title: "Tours & Travel",
       description: "Customized holiday packages, corporate travel solutions, and adventure trips.",
       features: [
@@ -95,7 +92,7 @@ export default function ServicesPage() {
       borderColor: "border-red-200"
     },
     {
-      icon: <Heart className="h-12 w-12 text-teal-600" />,
+      image: "https://res.cloudinary.com/dfacdgxdm/image/upload/q_auto/f_auto/v1776677744/unnamed_uv7jcu.jpg",
       title: "Hajj & Umrah Packages",
       description: "Complete spiritual travel arrangements with flights, visas, accommodation, and ground support.",
       features: [
@@ -136,50 +133,55 @@ export default function ServicesPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {services.map((service, index) => (
-              <Card key={index} className={`${service.bgColor} ${service.borderColor} border-2 hover:shadow-xl transition-all group`}>
-                <CardHeader className="pb-4">
-                  <div className="flex items-start space-x-4">
-                    <div className="group-hover:scale-110 transition-transform">
-                      {service.icon}
-                    </div>
-                    <div>
-                      <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
-                        {service.title}
-                      </CardTitle>
-                      <p className="text-gray-600 leading-relaxed">
-                        {service.description}
-                      </p>
-                    </div>
+              <Card key={index} className={`${service.bgColor} ${service.borderColor} border-0 overflow-hidden hover:shadow-2xl transition-all group flex flex-col`}>
+                <div className="relative h-64 w-full overflow-hidden">
+                  <Image 
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                  <div className="absolute bottom-6 left-6">
+                    <CardTitle className="text-3xl font-bold text-white mb-2">
+                      {service.title}
+                    </CardTitle>
                   </div>
-                </CardHeader>
-                <CardContent>
+                </div>
+
+                <CardContent className="p-8 flex flex-col h-full">
+                  <p className="text-gray-600 leading-relaxed mb-6 text-lg">
+                    {service.description}
+                  </p>
+
                   <div className="mb-6">
-                    <h4 className="font-semibold text-gray-900 mb-3">What We Offer:</h4>
-                    <div className="grid grid-cols-1 gap-2">
+                    <h4 className="font-bold text-gray-900 mb-4 flex items-center">
+                      <span className="w-8 h-1 bg-blue-600 mr-3 rounded-full"></span>
+                      Key Features
+                    </h4>
+                    <div className="grid grid-cols-1 gap-3">
                       {service.features.map((feature, featureIndex) => (
-                        <div key={featureIndex} className="flex items-center text-sm text-gray-700">
-                          <CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
-                          {feature}
+                        <div key={featureIndex} className="flex items-center text-gray-700">
+                          <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                          <span className="font-medium">{feature}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                   
-                  <div className="mb-6">
-                    <h4 className="font-semibold text-gray-900 mb-3">Popular Destinations:</h4>
+                  <div className="mt-auto">
+                    <h4 className="font-bold text-gray-900 mb-4 flex items-center">
+                      <span className="w-8 h-1 bg-blue-600 mr-3 rounded-full"></span>
+                      Destinations
+                    </h4>
                     <div className="flex flex-wrap gap-2">
                       {service.countries.map((country, countryIndex) => (
-                        <Badge key={countryIndex} variant="secondary" className="text-xs">
+                        <Badge key={countryIndex} variant="secondary" className="px-3 py-1 bg-white/50 border-gray-200 text-gray-700 font-semibold">
                           {country}
                         </Badge>
                       ))}
                     </div>
                   </div>
-
-                  <Button className="w-full group-hover:shadow-lg transition-all">
-                    Get Started
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
                 </CardContent>
               </Card>
             ))}

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Users, Target, Heart, Globe } from 'lucide-react';
@@ -62,10 +63,11 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="relative">
-              <img 
+              <Image 
                 src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg" 
                 alt="Global connectivity" 
-                className="rounded-lg shadow-xl w-full h-96 object-cover"
+                fill
+                className="rounded-lg shadow-xl object-cover"
               />
             </div>
           </div>

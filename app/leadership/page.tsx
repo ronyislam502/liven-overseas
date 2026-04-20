@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Users, Quote } from 'lucide-react';
@@ -7,29 +8,29 @@ export default function LeadershipPage() {
     {
       name: "M. Mozammel Hoque",
       position: "Chairman",
-      image: "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg",
+      image: "https://res.cloudinary.com/dfacdgxdm/image/upload/f_auto,q_auto/mz_yu66vf",
       message: "Welcome to Liven Overseas Ltd., where dreams meet opportunities! At Liven Overseas, we believe that every ambition — whether studying abroad, exploring global careers, or traveling the world — deserves the right guidance and support. Our mission is to make international opportunities accessible, simple, and reliable for everyone. With a passionate team, cutting-edge solutions, and a commitment to excellence, we have helped countless individuals and businesses achieve their global goals. Every success story we create fuels our dedication to innovation, transparency, and world-class service. As we continue to grow, we promise to stay at the forefront of the overseas services industry, connecting people with the world and turning aspirations into reality."
     },
     {
       name: "Muhammad Al Jabir",
       position: "Managing Director",
-      image: "https://images.pexels.com/photos/1040880/pexels-photo-1040880.jpeg",
+      image: "https://res.cloudinary.com/dfacdgxdm/image/upload/q_auto/f_auto/v1776677488/jabir_yyv9bx.jpg",
       message: "At Liven Overseas Ltd., our mission is to turn ambitions into achievements. Every student we guide, every professional we place, and every traveler we assist is at the heart of everything we do. Our dedicated team works tirelessly to provide seamless, reliable, and personalized services, ensuring that every journey abroad — whether for education, work, or travel — is smooth and successful. We embrace innovation, maintain the highest standards, and prioritize our clients' needs to deliver results that matter. Together, we continue to build a bridge between aspirations and global opportunities."
     },
     {
       name: "Moniruzzaman Mithun",
       position: "Vice Chairman",
-      image: "https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg"
+      image: "https://res.cloudinary.com/dfacdgxdm/image/upload/q_auto/f_auto/v1776677482/mithun_yjfuau.jpg"
     },
     {
-      name: "Md. Shaalam",
+      name: "Md. Sha Alam",
       position: "General Manager",
-      image: "https://images.pexels.com/photos/1239288/pexels-photo-1239288.jpeg"
+      image: "https://res.cloudinary.com/dfacdgxdm/image/upload/q_auto/f_auto/v1776677602/shaalam_ssupf9.jpg"
     },
     {
-      name: "Rony Islam",
-      position: "Head of IT",
-      image: "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg"
+      name: "Shahinur Islam",
+      position: "Assistant General Manager",
+      image: "https://res.cloudinary.com/dfacdgxdm/image/upload/q_auto/f_auto/v1776677531/shinur_no26sx.jpg"
     }
   ];
 
@@ -60,10 +61,12 @@ export default function LeadershipPage() {
             <CardContent className="p-8 md:p-12">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
                 <div className="lg:col-span-1 text-center">
-                  <img 
+                  <Image 
                     src={leaders[0].image}
                     alt={leaders[0].name}
-                    className="w-48 h-48 rounded-full object-cover mx-auto mb-4 shadow-lg"
+                    width={192}
+                    height={192}
+                    className="rounded-full object-cover mx-auto mb-4 shadow-lg"
                   />
                   <h3 className="text-2xl font-bold text-gray-900">{leaders[0].name}</h3>
                   <p className="text-blue-600 font-medium">{leaders[0].position}</p>
@@ -89,10 +92,12 @@ export default function LeadershipPage() {
             <CardContent className="p-8 md:p-12">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
                 <div className="lg:col-span-1 text-center">
-                  <img 
+                  <Image 
                     src={leaders[1].image}
                     alt={leaders[1].name}
-                    className="w-48 h-48 rounded-full object-cover mx-auto mb-4 shadow-lg"
+                    width={192}
+                    height={192}
+                    className="rounded-full object-cover mx-auto mb-4 shadow-lg"
                   />
                   <h3 className="text-2xl font-bold text-gray-900">{leaders[1].name}</h3>
                   <p className="text-blue-600 font-medium">{leaders[1].position}</p>
@@ -121,17 +126,20 @@ export default function LeadershipPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
             {leaders.slice(2).map((leader, index) => (
-              <Card key={index} className="text-center hover:shadow-lg transition-all group border-0 bg-white">
-                <CardContent className="p-8">
-                  <img 
-                    src={leader.image}
-                    alt={leader.name}
-                    className="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-lg group-hover:scale-105 transition-transform"
-                  />
+              <Card key={index} className="text-center hover:shadow-lg transition-all group border-0 bg-white h-full flex flex-col">
+                <CardContent className="p-8 flex flex-col h-full">
+                  <div className="relative w-32 h-32 mx-auto mb-6">
+                    <Image 
+                      src={leader.image}
+                      alt={leader.name}
+                      fill
+                      className="rounded-full object-cover shadow-lg group-hover:scale-105 transition-transform"
+                    />
+                  </div>
                   <h4 className="text-xl font-bold text-gray-900 mb-2">{leader.name}</h4>
-                  <p className="text-blue-600 font-medium">{leader.position}</p>
+                  <p className="text-blue-600 font-medium mt-auto">{leader.position}</p>
                 </CardContent>
               </Card>
             ))}

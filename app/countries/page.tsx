@@ -1,7 +1,8 @@
+import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MapPin, Plane, GraduationCap, Users, ArrowRight } from 'lucide-react';
+
 
 export default function CountriesPage() {
   const countries = [
@@ -52,7 +53,7 @@ export default function CountriesPage() {
       flag: "🇸🇦",
       services: ["Manpower", "Hajj & Umrah", "Work Visa"],
       popular: true,
-      image: "https://images.pexels.com/photos/8097242/pexels-photo-8097242.jpeg"
+      image: "https://res.cloudinary.com/dfacdgxdm/image/upload/q_auto/f_auto/v1776677744/unnamed_uv7jcu.jpg"
     },
     {
       name: "Qatar",
@@ -164,10 +165,11 @@ export default function CountriesPage() {
             {popularCountries.map((country, index) => (
               <Card key={index} className="group hover:shadow-xl transition-all overflow-hidden border-0">
                 <div className="relative h-48 overflow-hidden">
-                  <img 
+                  <Image 
                     src={country.image}
                     alt={country.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-4 left-4">
                     <span className="text-4xl">{country.flag}</span>
@@ -183,10 +185,10 @@ export default function CountriesPage() {
                       </Badge>
                     ))}
                   </div>
-                  <Button size="sm" className="w-full group-hover:shadow-md transition-all">
+                  {/* <Button size="sm" className="w-full group-hover:shadow-md transition-all">
                     Explore Options
                     <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
+                  </Button> */}
                 </CardContent>
               </Card>
             ))}

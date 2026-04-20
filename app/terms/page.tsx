@@ -81,8 +81,8 @@ export default function TermsPage() {
                 <div>
                   <h2 className="text-2xl font-bold text-gray-900 mb-4">Contact Information</h2>
                   <p className="text-gray-600">
-                    For questions regarding these terms, contact us at legal@livenoverseas.com 
-                    or call +880-123-456789.
+                    For questions regarding these terms, contact us at liven.oversea@gmail.com 
+                    or call +880 1629777714.
                   </p>
                 </div>
               </div>

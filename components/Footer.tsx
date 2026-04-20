@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Globe, Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
+import Image from 'next/image';
 
 export default function Footer() {
   const services = [
@@ -23,21 +24,25 @@ export default function Footer() {
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <Globe className="h-8 w-8 text-blue-400" />
-              <div>
-                <h3 className="text-xl font-bold">Liven Overseas Ltd.</h3>
-                <p className="text-sm text-gray-400">Global Education & Services</p>
-              </div>
+              <Image
+                  src="https://res.cloudinary.com/dfacdgxdm/image/upload/q_auto/f_auto/v1776684082/Screenshot_2026-04-20_172053_li5ltp.png"
+                  alt="Liven Overseas Logo"
+                  width={80}
+                  height={80}
+                  className="rounded-full mb-4 shadow-lg"
+              />
             </div>
             <p className="text-gray-300 text-sm leading-relaxed">
               Your trusted partner for global education, manpower recruitment, 
               visa assistance, air ticketing, and travel services.
             </p>
             <div className="flex space-x-4">
-              <Facebook className="h-5 w-5 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors" />
-              <Twitter className="h-5 w-5 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors" />
+              <a href="https://www.facebook.com/share/17PbJPthmD/" target="_blank" rel="noopener noreferrer">
+                <Facebook className="h-5 w-5 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors" />
+              </a>
+              {/* <Twitter className="h-5 w-5 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors" />
               <Linkedin className="h-5 w-5 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors" />
-              <Instagram className="h-5 w-5 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors" />
+              <Instagram className="h-5 w-5 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors" /> */}
             </div>
           </div>
 
@@ -85,14 +90,14 @@ export default function Footer() {
                   Dhaka, Bangladesh
                 </span>
               </div>
-              <div className="flex items-center space-x-2">
-                <Phone className="h-4 w-4 text-gray-400" />
-                <span className="text-gray-300 text-sm">+880-123-456789</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Mail className="h-4 w-4 text-gray-400" />
-                <span className="text-gray-300 text-sm">info@livenoverseas.com</span>
-              </div>
+              <a href="tel:+8801629777714" className="flex items-center space-x-2 group h-6">
+                <Phone className="h-4 w-4 text-gray-400 group-hover:text-blue-400 transition-colors" />
+                <span className="text-gray-300 text-sm group-hover:text-white transition-colors">+8801629777714</span>
+              </a>
+              <a href="mailto:liven.oversea@gmail.com" className="flex items-center space-x-2 group h-6">
+                <Mail className="h-4 w-4 text-gray-400 group-hover:text-blue-400 transition-colors" />
+                <span className="text-gray-300 text-sm group-hover:text-white transition-colors">liven.oversea@gmail.com</span>
+              </a>
             </div>
           </div>
         </div>
